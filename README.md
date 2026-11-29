@@ -52,7 +52,7 @@ flutter run            # pilih Chrome untuk versi web
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@gmail.com | (sesuai data di database lokal) |
-| Customer | eros@gmail.com | (sesuai data di database lokal) |
+| Admin | admin@gmail.com | admin123 (dari `Backend/sql/seed_deploy.sql`) |
+| Customer | eros@gmail.com | eros123 (dari `Backend/sql/seed_deploy.sql`) |
 
 
