@@ -38,3 +38,7 @@ AGENTS.md
 
 # Local Netlify folder
 .netlify
+
+# ===== Dokumen kerja lokal (tidak untuk repo) =====
+*.docx
+*.xlsx

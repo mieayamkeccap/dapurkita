@@ -18,7 +18,7 @@ Fitur utama:
 DapurKita/
 ├── Frontend/   # Aplikasi Flutter (lib/, pubspec.yaml)
 ├── Backend/    # API Express (server.js, controllers/, routes/, config/)
-└── Backend/erd/# File SQL ekspor & ERD database
+└── Backend/sql/  # File SQL ekspor database
 ```
 
 ## Cara Jalan Lokal
@@ -28,7 +28,7 @@ DapurKita/
 Buat database `dapurkita_db` lalu impor struktur dari file SQL:
 
 ```bash
-mysql -u root -p dapurkita_db < Backend/erd/dapurkita_db.sql
+mysql -u root -p dapurkita_db < Backend/sql/dapurkita_db.sql
 ```
 
 ### 2. Backend

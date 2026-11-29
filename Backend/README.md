@@ -33,4 +33,4 @@ Lihat `.env.example` untuk daftar lengkapnya. File `.env` berisi kredensial asli
 - `controllers/` — logika per modul
 - `routes/` — definisi endpoint
 - `middleware/` — auth JWT, role, upload gambar
-- `erd/` — file SQL ekspor & ERD database
+- `sql/` — file SQL ekspor database
