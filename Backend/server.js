@@ -2,6 +2,11 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const swaggerUi = require('swagger-ui-express');
+
+// Spesifikasi OpenAPI ditulis manual di docs/openapi.js, bukan lewat anotasi
+// swagger-jsdoc. Alasannya ada di kepala berkas itu.
+const openapi = require('./docs/openapi');
 
 dotenv.config();
 
@@ -9,6 +14,26 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Dokumentasi API.
+// Dipasang paling atas supaya tidak tertimpa route /api lain dan tetap bisa
+// dibuka tanpa login. Aset Swagger UI dibaca dari node_modules; di Vercel
+// folder itu ikut dibawa lewat functions.includeFiles di vercel.json.
+app.use(
+    '/api/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(openapi, {
+        customSiteTitle: 'MasakanSunda API',
+        swaggerOptions: {
+            persistAuthorization: true
+        }
+    })
+);
+
+// Berkas OpenAPI mentah. Bisa diimpor ke Postman atau alat lain.
+app.get('/api/openapi.json', (req, res) => {
+    res.json(openapi);
+});
 
 // Koneksi database
 require('./config/database');
@@ -37,7 +62,7 @@ app.use('/api/favorites', favoriteRoutes);
 app.get('/', (req, res) => {
     res.json({
         success: true,
-        message: 'DapurKita API berhasil berjalan!'
+        message: 'MasakanSunda API berhasil berjalan!'
     });
 });
 

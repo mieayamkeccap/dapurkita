@@ -1,6 +1,6 @@
-# Backend DapurKita
+# Backend MasakanSunda
 
-Bagian backend aplikasi **DapurKita** (Node.js + Express + MySQL). Dokumentasi lengkap ada di README di root repo.
+Bagian backend aplikasi **MasakanSunda** (Node.js + Express + MySQL). Dokumentasi lengkap ada di README di root repo.
 
 ## Cara jalan
 
@@ -21,6 +21,24 @@ Semua endpoint diawali `/api`:
 - `POST /orders`, `GET /orders/my-orders`, `PUT /orders/:id/status` (admin), `PUT /orders/:id/selesai` (customer)
 - `GET /dashboard/summary`, `/dashboard/top-products`, `/dashboard/daily-orders`, `/dashboard/product-sales` (admin)
 - `GET /payments`
+
+## Dokumentasi API
+
+Halaman interaktif (Swagger UI), tersedia selama server berjalan:
+
+- Lokal: <http://localhost:8000/api/docs>
+- Produksi: `https://<domain-backend>/api/docs`
+
+Cara mencoba endpoint yang butuh login:
+
+1. Buka `POST /api/auth/login`, isi `email` dan `password` dengan akun uji
+   (`admin@gmail.com` / `admin123` atau `eros@gmail.com` / `eros123`), lalu **Execute**.
+2. Salin `data.token` dari respons.
+3. Klik tombol **Authorize** di kanan atas, tempel token tersebut, lalu **Authorize**.
+
+Spesifikasi OpenAPI mentah tersedia di `/api/openapi.json` dan bisa diimpor ke Postman
+atau alat lain. Sumbernya satu berkas: `docs/openapi.js` — kalau controller berubah,
+berkas itu yang ikut diperbarui.
 
 ## Variabel lingkungan
 
